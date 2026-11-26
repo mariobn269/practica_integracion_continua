@@ -1,0 +1,5 @@
+Para compilar:
+	javac -d compilados fuentes/com/iescastelar/*java
+
+Para ejecutar:
+	java -cp compilados com.iescastelar.DemoCalculadora
