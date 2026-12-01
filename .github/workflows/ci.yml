@@ -6,17 +6,17 @@ jobs:
   compilar:
     runs-on: ubuntu-latest
 
-  steps:
-      -  name: Configurar JDK
-      -  uses: actions/setup-java@5
+    steps:
+      - name: Configurar JDK
+        uses: actions/setup-java@v5
         with:
-            java-version: '25'
-            distribution: 'termurin'
+          java-version: '25'
+          distribution: 'temurin'
 
-      -  name:  Checkout del código
-      - uses:   actions/checkout@v5
+      - name: Checkout del código
+        uses: actions/checkout@v5
 
-      -  name:  Compilar con javac
-         run: |
-            mkdir compilados
-            javac -d compilados fuentes/com/iescastelar/*java
+      - name: Compilar con javac
+        run: |
+          mkdir compilados
+          javac -d compilados fuentes/com/iescastelar/*java
