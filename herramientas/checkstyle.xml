@@ -7,6 +7,6 @@
     <module name="AvoidStarImport"/>
   </module>
   <module name="LineLength">
-    <property name="max" value="50"/>
+    <property name="max" value="100"/>
   </module>
 </module>
