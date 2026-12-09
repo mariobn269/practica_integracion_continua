@@ -28,3 +28,7 @@ jobs:
 
       - name: Ejecutar Checkstyle
         run: java -jar lib/checkstyle.jar -c herramientas/checkstyle.xml fuentes/com/iescastelar/*.java
+
+      - name: Generar documentacion
+        run: |
+          javadoc -d docs -author -version fuentes/com/iescastelar/*.java
