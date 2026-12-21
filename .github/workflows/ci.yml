@@ -5,13 +5,6 @@ on: push
 jobs:
   compilar:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Configurar JDK
@@ -51,10 +44,21 @@ jobs:
           javadoc -d docs -author -version fuentes/com/iescastelar/*.java
 
       - name: Subir la documentación
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-pages-artifact@v4
         with:
           path: docs
 
-      - name: Publicae la documentacion en Pages de GitHub
+  desplegar:
+    needs: compilar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar la documentacion en Pages de GitHub
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v4
