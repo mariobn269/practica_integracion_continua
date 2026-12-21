@@ -5,6 +5,13 @@ on: push
 jobs:
   compilar:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Configurar JDK
@@ -49,4 +56,5 @@ jobs:
           path: docs
 
       - name: Publicae la documentacion en Pages de GitHub
+        id: deployment
         uses: actions/deploy-pages@v5
