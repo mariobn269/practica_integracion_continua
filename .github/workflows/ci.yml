@@ -29,6 +29,16 @@ jobs:
       - name: Ejecutar Checkstyle
         run: java -jar lib/checkstyle.jar -c herramientas/checkstyle.xml fuentes/com/iescastelar/*.java
 
+      - name: Descargar SpotBugs
+        run: |
+          curl -sSL -o lib/spotbugs.tgz https://github.com/spotbugs/spotbugs/releases/download/4.10.5/spotbugs-4.10.5.tgz
+          tar -xzf lib/spotbugs.tgz
+          mv spotbugs-4.10.5 lib/
+          rm lib/spotbugs.tgz
+
+      - name: Ejecutar SpotBugs
+        run: lib/spotbugs-4.10.5/bin/spotbugs -textui compilados
+
       - name: Generar documentacion
         run: |
           javadoc -d docs -author -version fuentes/com/iescastelar/*.java

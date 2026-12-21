@@ -6,3 +6,6 @@ Para ejecutar:
 
 Para ejecutar el linter:
 	java -jar lib/checkstyle.jar -c herramientas/checkstyle.xml fuentes/com/iescastelar/*.java
+
+Para ejecutar SpotBugs:
+	java -jar lib/spotbugs-4.10.5/lib/spotbugs.jar -textui compilados
