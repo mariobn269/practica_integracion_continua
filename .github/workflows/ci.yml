@@ -39,6 +39,14 @@ jobs:
       - name: Ejecutar SpotBugs
         run: lib/spotbugs-4.10.5/bin/spotbugs -textui compilados
 
+      - name: Descargar JUnit
+        run: curl -sSL -o lib/junit-platform-console-standalone-6.2.0-M1.jar https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/6.2.0-M1/junit-platform-console-standalone-6.2.0-M1.jar
+
+      - name: Compilar y Ejecutar JUnit
+        run: |
+          javac -d compilados -cp compilados:lib/junit-platform-console-standalone-6.2.0-M1.jar fuentes/com/iescastelar/tests/*.java
+          java -jar lib/junit-platform-console-standalone-6.2.0-M1.jar execute -cp compilados --scan-class-path
+
       - name: Generar documentacion
         run: |
           javadoc -d docs -author -version fuentes/com/iescastelar/*.java
