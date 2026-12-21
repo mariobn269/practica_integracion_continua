@@ -52,7 +52,7 @@ public class Calculadora {
      * @return  el resultado de restar {@code b} a {@code a}
      */
     public Integer restar(Integer a, Integer b) {
-        return a + b; // ERROR INTENCIONADO: debería ser a - b
+        return a - b;
     }
 
     /**
@@ -66,7 +66,7 @@ public class Calculadora {
      *               {@code false} en caso contrario
      */
     public Boolean esPar(Integer numero) {
-        return numero % 2 != 0; // ERROR INTENCIONADO: debería ser == 0
+        return numero % 2 == 0;
     }
 
     /**
