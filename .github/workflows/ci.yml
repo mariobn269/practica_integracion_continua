@@ -1,6 +1,8 @@
 name: Flujo de Práctica de IC
 
-on: push
+on:
+  push:
+  pull_request:
 
 jobs:
   compilar:
